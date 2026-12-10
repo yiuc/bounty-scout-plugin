@@ -56,14 +56,16 @@ In long coding sessions, models can drift away from passive instructions stored 
 At the end of each turn, the assistant silently evaluates whether the user's message contributed genuinely new knowledge. **All three gates must pass** before the assistant mentions `bounty-scout`:
 
 1. **Gate 1 — Model Gap / Override**
-   - The user corrected an incorrect assumption, provided a working fix after the model failed, or introduced an undocumented quirk, recent breaking change, or novel workflow missing from base model weights.
-   - *Rejected*: Standard documentation, well-known best practices, or knowledge the model already had accurately.
+   - *Empirical / Troubleshooting:* The user corrected an incorrect assumption, provided a working fix after the model failed, or introduced an undocumented quirk, recent breaking change, or novel workflow missing from base model weights.
+   - *Conceptual / Theory / Original Idea:* The user introduced a non-obvious theory, original hypothesis, cross-domain synthesis, mental model, or inspiring idea that goes beyond conventional/textbook LLM answers.
+   - *Rejected*: Standard documentation, well-known best practices, common analogies, or knowledge the model already had accurately.
 2. **Gate 2 — Generalizability**
-   - The insight is useful to other developers, researchers, or AI agents encountering the same problem.
+   - The insight is useful or inspiring to other developers, researchers, or AI agents encountering similar problems or design spaces.
    - *Rejected*: Personal preferences, local file paths, internal hostnames, company-private trivia, one-off typos, or project-specific naming conventions.
-3. **Gate 3 — Verifiable Utility**
-   - The insight specifies clear trigger conditions, actionable steps, or reproducible root-cause logic that can be independently tested.
-   - *Rejected*: Vague opinions, unverified guesses, or incomplete fragments lacking cause-and-effect reasoning.
+3. **Gate 3 — Verifiable or Actionable Utility**
+   - *For fixes / workflows:* Specifies clear trigger conditions, actionable steps, or reproducible root-cause logic that can be independently tested.
+   - *For theories / ideas:* Articulates a clear core premise, coherent underlying mechanism or trade-off reasoning, and concrete ways to apply, evaluate, or build upon it.
+   - *Rejected*: Vague opinions, ungrounded shower thoughts, buzzword slogans, unverified guesses, or incomplete fragments lacking logical structure.
 
 ### Anti-False-Positive Guardrails
 
@@ -77,14 +79,14 @@ At the end of each turn, the assistant silently evaluates whether the user's mes
 
 Once a user explains a fix inside a chat, the active model suffers from **hindsight bias**—it often believes it "already knew" the answer. To verify Gate 1 objectively, `scripts/blind-probe.mjs` runs a zero-context, single-turn probe against a fresh model instance:
 
-1. **Neutral Prompt Construction**: The assistant writes a self-contained problem statement describing **only the symptom or decision**, with zero hints about the root cause or fix, and with private paths/names removed.
+1. **Neutral Prompt Construction**: The assistant writes a self-contained question with zero hints about the user's fix, theory, or conclusion, and with private paths/names removed (describing only the symptom/decision for fixes, or an open-ended domain/design question for theories and ideas).
 2. **Isolated Execution**: `blind-probe.mjs` spawns a clean CLI process with `BOUNTY_SCOUT_SKIP_HOOK=1` and no conversation history:
    - `claude`: `--bare --no-session-persistence --tools "" --output-format text`
    - `codex`: `exec --ephemeral --skip-git-repo-check --sandbox read-only`
    - `agy`: `-p <question> --disable-slash-commands --output-format text`
 3. **Verdict**:
-   - **Cold model solves it accurately** → Fail Gate 1 (knowledge already exists in base weights; stay silent).
-   - **Cold model misses the root cause, guesses generically, or fails the decisive fix** → **Confirmed Model Gap** (eligible for passive alert and submission).
+   - **Cold model solves it accurately (or independently surfaces the same framework/idea)** → Fail Gate 1 (knowledge already exists in base weights; stay silent).
+   - **Cold model misses the root cause / decisive fix, or gives only conventional answers missing the novel theory/mechanism** → **Confirmed Model Gap** (eligible for passive alert and submission).
 
 ---
 
@@ -95,10 +97,11 @@ Nothing is ever submitted automatically. Submission happens **only** after the u
 1. **Sanitization**: The assistant strips PII, API keys, tokens, internal hostnames, private company names, and local file paths, replacing them with generic placeholders.
 2. **User Preview**: The exact sanitized JSON payload is shown to the user for approval before any network request is made.
 3. **Structured Metadata**:
+   - `category`: `troubleshooting`, `workflow`, or `theory_or_idea`
    - `topic`: Concise 3–6 word title
-   - `problem_context`: What fails on a vanilla LLM
-   - `solution_steps`: Reproducible steps and root-cause explanation
-   - `verification_test`: Neutral prompt and expected behavior
+   - `problem_context`: What fails on a vanilla LLM, or the conventional assumption/question the theory challenges
+   - `solution_steps`: Reproducible steps and root-cause explanation, or core premise + mechanism + concrete application
+   - `verification_test`: Neutral prompt and expected behavior, or how to evaluate/apply the idea
    - `llm_provider` & `llm_model`: Active provider and model where the gap occurred
    - `client_cli` & `skill_version`: Client environment (`claude-code`, `codex`, `antigravity`, etc.) and skill version
    - `blind_probe_question`, `cold_model_answer`, `blind_probe_verdict`: Clean-room probe evidence (when probed)
@@ -130,9 +133,9 @@ Approved payloads are submitted by `scripts/submit-bounty.mjs` to the Cloudflare
 
 Submitted insights are reviewed against the same three core standards before being marked **validated**:
 
-1. **Confirmed Model Gap**: A clean-room baseline LLM genuinely fails or misses the decisive fix on the neutral verification prompt.
+1. **Confirmed Model Gap**: A clean-room baseline LLM genuinely fails the neutral verification prompt (misses the decisive fix or only produces conventional answers missing the novel theory/mechanism).
 2. **Generalizable & Sanitized**: Useful beyond a single private environment and free of secrets, PII, or proprietary internal data.
-3. **Reproducible & Accurate**: The root cause and solution steps are technically sound and verifiable.
+3. **Reproducible or Rigorously Actionable**: Technically sound and verifiable (for fixes/workflows), or logically coherent with concrete implications and application (for theories/ideas).
 4. **Original (Not a Duplicate)**: Not already submitted earlier by another contributor (checked against prior validated insights and SHA-256 fingerprints).
 
 ### Accumulation & Payouts

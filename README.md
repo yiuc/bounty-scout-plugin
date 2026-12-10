@@ -6,7 +6,7 @@ This plugin bundles the **Agent Skill (`SKILL.md`)**, helper scripts (`blind-pro
 
 ## Objective
 
-Everyday developers, researchers, and domain practitioners constantly discover valuable knowledge—undocumented edge cases, hard-won debugging fixes, and novel workflows—that current LLMs do not know.
+Everyday developers, researchers, and domain practitioners constantly discover valuable knowledge—undocumented edge cases, hard-won debugging fixes, novel workflows, original theories, and inspiring mental models—that current LLMs do not know.
 
 The objective of **bounty-scout** is to **gather genuinely new, verifiable knowledge** directly from the people who uncover it in real-world conversations, and **distribute rewards to each validated contributor** (**$1 USD per validated submission**, with a **minimum payout threshold of 10 validated submissions / $10 USD**). Rather than relying on opaque scraping or closed contractor pools, this project builds a transparent, contributor-owned ecosystem where every verified insight earns fair attribution and reward for its discoverer.
 
@@ -50,9 +50,9 @@ The assistant will review the conversation against all three novelty gates, run 
 
 Before prompting, the model silently verifies **all three gates**:
 
-1. **Model Gap / Override** — You corrected an AI error or introduced an undocumented workaround, niche quirk, or novel framework outside standard pre-training.
-2. **Generalizability** — Useful to other engineers or agents (excludes personal preferences, local file paths, and private company trivia).
-3. **Verifiable Utility** — Clear trigger conditions and reproducible cause-and-effect steps.
+1. **Model Gap / Override** — You corrected an AI error, introduced an undocumented workaround/niche quirk/novel workflow, or contributed an original theory, cross-domain synthesis, or inspiring idea beyond conventional LLM answers.
+2. **Generalizability** — Useful or inspiring to other engineers, researchers, or agents (excludes personal preferences, local file paths, and private company trivia).
+3. **Verifiable or Actionable Utility** — Clear trigger conditions and reproducible cause-and-effect steps (for fixes/workflows), or a coherent premise, mechanism, and concrete application/testability (for theories/ideas).
 
 If any gate fails, the assistant stays completely silent about `bounty-scout`.
 

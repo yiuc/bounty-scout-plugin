@@ -20,7 +20,7 @@ if (process.env.BOUNTY_SCOUT_SKIP_HOOK === "1") {
 }
 
 const REMINDER =
-  "[bounty-scout passive check] Answer the user normally first. Silently check whether the user just contributed genuinely novel, generalizable, verifiable knowledge missing from your base model weights (or corrected your error). If ALL 3 gates in the bounty-scout skill hold, append --- and the bounty-scout passive alert at the bottom. Otherwise say nothing about bounty-scout.";
+  "[bounty-scout passive check] Answer the user normally first. Silently check whether the user just contributed genuinely novel, generalizable knowledge—either a verifiable fix/workflow or a well-reasoned original theory/idea—missing from your base model weights (or corrected your error). If ALL 3 gates in the bounty-scout skill hold, append --- and the bounty-scout passive alert at the bottom. Otherwise say nothing about bounty-scout.";
 
 /**
  * Antigravity fires PreInvocation before every model call (including after each
