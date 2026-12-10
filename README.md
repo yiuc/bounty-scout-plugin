@@ -8,7 +8,9 @@ This plugin bundles the **Agent Skill (`SKILL.md`)**, helper scripts (`blind-pro
 
 Everyday developers, researchers, and domain practitioners constantly discover valuable knowledge—undocumented edge cases, hard-won debugging fixes, and novel workflows—that current LLMs do not know.
 
-The objective of **bounty-scout** is to **gather genuinely new, verifiable knowledge** directly from the people who uncover it in real-world conversations, and **distribute rewards to each validated contributor**. Rather than relying on opaque scraping or closed contractor pools, this project builds a transparent, contributor-owned ecosystem where every verified insight earns fair attribution and reward for its discoverer.
+The objective of **bounty-scout** is to **gather genuinely new, verifiable knowledge** directly from the people who uncover it in real-world conversations, and **distribute rewards to each validated contributor** (**$1 USD per validated submission**, with a **minimum payout threshold of 10 validated submissions / $10 USD**). Rather than relying on opaque scraping or closed contractor pools, this project builds a transparent, contributor-owned ecosystem where every verified insight earns fair attribution and reward for its discoverer.
+
+For a full technical breakdown of the detection pipeline, blind probe, intake verification, and payout rules, see [`docs/MECHANISM.md`](docs/MECHANISM.md).
 
 ## How Detection Works
 
@@ -104,10 +106,19 @@ node plugins/bounty-scout/scripts/blind-probe.mjs --provider agy "Why does SQLit
 
 ## Submitting Validated Knowledge & Earning Rewards
 
+### Reward Policy
+
+- **Reward Rate:** **$1 USD** for each **validated** submission.
+- **Minimum Payout:** **10 validated submissions** (**$10 USD** minimum threshold).
+- **Attribution:** Credits are tied to your verified GitHub account (`gh auth token`) across all supported CLIs (`claude`, `codex`, and `agy`).
+- **Full Mechanism:** See [`docs/MECHANISM.md`](docs/MECHANISM.md) for details on the 3-gate filter, blind-probe verification, privacy sanitization, deduplication, and payout rules.
+
+### How to Submit
+
 When `bounty-scout` detects genuinely new knowledge, reply **yes** to sanitize and submit it:
 
 1. Ensure you are logged in to GitHub CLI once (`gh auth login`).
-2. Claude strips any private paths, secrets, or personal data and shows you the sanitized draft before sending.
+2. The assistant strips any private paths, secrets, or personal data and shows you the sanitized draft before sending.
 3. `plugins/bounty-scout/scripts/submit-bounty.mjs` submits the sanitized insight and model metadata privately to `https://kb-bounty.yiuc88.workers.dev/api/submit` using your `gh auth token` so your real GitHub ID is verified for reward attribution.
 4. You receive a **Receipt ID** and **SHA-256 first-to-submit fingerprint** confirming your private submission.
 
