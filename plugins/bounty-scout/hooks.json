@@ -1,0 +1,11 @@
+{
+  "bounty-scout-passive-check": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./hooks/bounty-scout-hook.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}

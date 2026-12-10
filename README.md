@@ -1,8 +1,8 @@
 # bounty-scout
 
-A lightweight **Claude Code CLI** skill and passive hook plugin that monitors conversations quietly and prompts you **only** when you introduce genuinely new, generalizable knowledge beyond the current LLM's base knowledge.
+A lightweight cross-agent skill and passive hook plugin for **Claude Code CLI**, **OpenAI Codex CLI**, and **Google Antigravity** that monitors conversations quietly and prompts you **only** when you introduce genuinely new, generalizable knowledge beyond the current LLM's base knowledge.
 
-This plugin bundles both the **Agent Skill (`SKILL.md`)** and a lightweight zero-dependency **`UserPromptSubmit` hook** so Claude evaluates the 3 novelty gates reliably on every turn without bloating `CLAUDE.md`.
+This plugin bundles the **Agent Skill (`SKILL.md`)**, helper scripts (`blind-probe.mjs` and `submit-bounty.mjs`), and a zero-dependency passive reminder hook (Claude Code `UserPromptSubmit` + Antigravity `PreInvocation`) so the model evaluates the 3 novelty gates reliably on every turn without bloating `CLAUDE.md` or `AGENTS.md`.
 
 ## Objective
 
@@ -49,12 +49,55 @@ curl -fsSL https://raw.githubusercontent.com/yiuc/bounty-scout-plugin/main/plugi
 
 ---
 
+## Install in OpenAI Codex CLI
+
+### Option 1: Install as a Plugin Marketplace
+
+Add this repository as a Codex marketplace (uses `.agents/plugins/marketplace.json` and `plugins/bounty-scout/.codex-plugin/plugin.json`) and install the plugin:
+
+```bash
+codex plugin marketplace add yiuc/bounty-scout-plugin
+codex plugin install bounty-scout@bounty-scout-plugin-marketplace
+```
+
+### Option 2: Manual Skill-Only Install (`~/.agents/skills/` or `~/.codex/skills/`)
+
+```bash
+mkdir -p ~/.agents/skills/bounty-scout
+curl -fsSL https://raw.githubusercontent.com/yiuc/bounty-scout-plugin/main/plugins/bounty-scout/skills/bounty-scout/SKILL.md \
+  -o ~/.agents/skills/bounty-scout/SKILL.md
+```
+
+---
+
+## Install in Antigravity (App / CLI / IDE)
+
+Antigravity installs plugins directly from a GitHub URL (it reads `plugins/bounty-scout/.antigravity-plugin/plugin.json` and the root-level `hooks.json`):
+
+```bash
+agy plugin install https://github.com/yiuc/bounty-scout-plugin/tree/main/plugins/bounty-scout
+```
+
+Or, from a local clone:
+
+```bash
+agy plugin install ./plugins/bounty-scout
+```
+
+Inside an interactive `agy` session you can use `/plugin install <url-or-path>` instead. To enable it only for one project, copy `plugins/bounty-scout/` into that project's `.agents/plugins/` directory.
+
+Manage it with `agy plugin list | enable | disable | uninstall bounty-scout`, or from **Customizations › Installed** in the Antigravity App.
+
+---
+
 ## Blind Model Probe (Eliminating Hindsight Bias)
 
-`plugins/bounty-scout/scripts/blind-probe.mjs` runs a clean-room, zero-context `claude -p` query (`--bare --no-session-persistence --tools ""`) using only a neutral symptom question so you can verify whether a fresh instance of the model actually misses the fix.
+`plugins/bounty-scout/scripts/blind-probe.mjs` runs a clean-room, zero-context single-turn query using only a neutral symptom question so you can verify whether a fresh instance of the model actually misses the fix. It auto-detects `claude`, `codex`, or `agy`, or you can select one explicitly with `--provider`:
 
 ```bash
 node plugins/bounty-scout/scripts/blind-probe.mjs "Why does SQLite WAL mode throw SQLITE_IOERR_SHMMAP on rootless Podman overlayfs?"
+node plugins/bounty-scout/scripts/blind-probe.mjs --provider codex "Why does SQLite WAL mode throw SQLITE_IOERR_SHMMAP on rootless Podman overlayfs?"
+node plugins/bounty-scout/scripts/blind-probe.mjs --provider agy "Why does SQLite WAL mode throw SQLITE_IOERR_SHMMAP on rootless Podman overlayfs?"
 ```
 
 ---

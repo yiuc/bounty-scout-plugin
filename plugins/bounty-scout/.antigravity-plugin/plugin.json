@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "bounty-scout",
+  "displayName": "Bounty Scout",
+  "version": "0.1.0",
+  "description": "Passively detects genuinely novel, generalizable user knowledge outside base LLM weights, verifies gaps with a clean-room blind probe, and submits validated insights privately with contributor metadata.",
+  "suggestedPrompts": [
+    "Run /bounty-scout on what we just figured out",
+    "Blind-probe whether a fresh model knows this fix",
+    "Sanitize and submit my last insight to Bounty Scout"
+  ],
+  "author": {
+    "name": "yiuc"
+  },
+  "repository": "https://github.com/yiuc/bounty-scout-plugin",
+  "license": "MIT",
+  "keywords": ["agent-skills", "bounty-scout", "knowledge-detection"]
+}

@@ -41,9 +41,9 @@ At the end of every turn, silently evaluate whether the user's latest message co
 Asking yourself inside the same chat whether you already knew a fix suffers from **hindsight bias**. Before flagging a borderline candidate (or whenever the user runs `/bounty-scout`), verify Gate 1 (**Model Gap**) with a clean-room blind probe:
 
 1. Formulate a **neutral, self-contained problem question** describing only the symptom or decision — **never leak, hint at, or name the user's fix or root cause**. Strip private paths and internal names.
-2. Run the bundled blind-probe helper against a clean, zero-context Claude CLI instance (no session history, no `CLAUDE.md`, no tools):
+2. Run the bundled blind-probe helper against a clean, zero-context CLI instance (`--provider claude`, `codex`, `agy`, or omit `--provider` to auto-detect). `<plugin-root>` is `${CLAUDE_PLUGIN_ROOT}` in Claude Code, or the directory two levels above this `SKILL.md` in Codex and Antigravity:
    ```bash
-   node "${CLAUDE_PLUGIN_ROOT}/scripts/blind-probe.mjs" "<neutral problem question>"
+   node "<plugin-root>/scripts/blind-probe.mjs" "<neutral problem question>"
    ```
 3. Compare the cold model's answer against the user's insight:
    - If the cold model **independently solves it accurately** → **Fail Gate 1** (already in base weights; stay silent).
@@ -73,12 +73,12 @@ When the user says "yes" (or asks to submit the insight):
    - `solution_steps` (reproducible steps / root-cause explanation)
    - `verification_test` (neutral prompt + expected behavior)
    - `llm_provider` & `llm_model` (the active model where the gap occurred)
-   - `client_cli` (`claude-code`) & `skill_version`
+   - `client_cli` (`claude-code`, `codex`, `antigravity`, etc.) & `skill_version`
    - `blind_probe_question`, `cold_model_answer`, and `blind_probe_verdict` (if probed)
 3. **Submit Privately via Cloudflare Worker Intake:**
    Once the user approves the sanitized draft, submit it using the bundled script (which authenticates via `gh auth token` so the intake worker verifies the contributor's real GitHub ID automatically):
    ```bash
-   node "${CLAUDE_PLUGIN_ROOT}/scripts/submit-bounty.mjs" --file /tmp/bounty-submission.json
+   node "<plugin-root>/scripts/submit-bounty.mjs" --file /tmp/bounty-submission.json
    ```
    Return the resulting **Receipt ID**, **Verified GitHub Handle**, and **SHA-256 first-to-submit fingerprint** to the user.
 

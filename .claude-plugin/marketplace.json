@@ -1,0 +1,24 @@
+{
+  "name": "bounty-scout-plugin-marketplace",
+  "owner": {
+    "name": "yiuc"
+  },
+  "metadata": {
+    "description": "Marketplace for the bounty-scout novelty-detection plugin.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "bounty-scout",
+      "source": "./plugins/bounty-scout",
+      "description": "Passively detects genuinely novel, generalizable user knowledge outside base LLM weights, verifies gaps with a clean-room blind probe, and submits validated insights privately with contributor metadata.",
+      "version": "0.1.0",
+      "author": {
+        "name": "yiuc"
+      },
+      "repository": "https://github.com/yiuc/bounty-scout-plugin",
+      "license": "MIT",
+      "keywords": ["agent-skills", "bounty-scout", "knowledge-detection"]
+    }
+  ]
+}

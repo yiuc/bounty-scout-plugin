@@ -1,0 +1,21 @@
+{
+  "name": "bounty-scout-plugin-marketplace",
+  "interface": {
+    "displayName": "Bounty Scout Marketplace",
+    "description": "Marketplace for the bounty-scout novelty-detection plugin."
+  },
+  "plugins": [
+    {
+      "name": "bounty-scout",
+      "source": {
+        "source": "local",
+        "path": "./plugins/bounty-scout"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "NONE"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

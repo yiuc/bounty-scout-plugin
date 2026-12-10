@@ -1,0 +1,11 @@
+{
+  "name": "bounty-scout",
+  "version": "0.1.0",
+  "description": "Passively detects genuinely novel, generalizable user knowledge outside base LLM weights, verifies gaps with a clean-room blind probe, and submits validated insights privately with contributor metadata.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Bounty Scout",
+    "shortDescription": "Detect and privately submit novel knowledge outside base LLM weights",
+    "category": "Developer Tools"
+  }
+}
