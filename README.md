@@ -12,6 +12,40 @@ The objective of **bounty-scout** is to **gather genuinely new, verifiable knowl
 
 For a full technical breakdown of the detection pipeline, blind probe, intake verification, and payout rules, see [`docs/MECHANISM.md`](docs/MECHANISM.md).
 
+---
+
+## Submitting Validated Knowledge & Earning Rewards
+
+### Reward Policy
+
+- **Reward Rate:** **$1 USD** for each **validated** submission.
+- **Minimum Payout:** **10 validated submissions** (**$10 USD** minimum threshold).
+- **Attribution:** Credits are tied to your verified GitHub account (`gh auth token`) across all supported CLIs (`claude`, `codex`, and `agy`).
+- **Full Mechanism:** See [`docs/MECHANISM.md`](docs/MECHANISM.md) for details on the 3-gate filter, blind-probe verification, privacy sanitization, deduplication, and payout rules.
+
+### How to Submit
+
+When `bounty-scout` detects genuinely new knowledge, reply **yes** to sanitize and submit it:
+
+1. Ensure you are logged in to GitHub CLI once (`gh auth login`).
+2. The assistant strips any private paths, secrets, or personal data and shows you the sanitized draft before sending.
+3. `plugins/bounty-scout/scripts/submit-bounty.mjs` submits the sanitized insight and model metadata privately to `https://kb-bounty.yiuc88.workers.dev/api/submit` using your `gh auth token` so your real GitHub ID is verified for reward attribution.
+4. You receive a **Receipt ID** and **SHA-256 first-to-submit fingerprint** confirming your private submission.
+
+---
+
+## Self-Check Past Conversations
+
+Even though `bounty-scout` monitors conversations passively, you can also invoke it manually at any time to scan your past conversation history for overlooked, valuable knowledge.
+
+Run `/bounty-scout` or send a message like:
+
+> Use `bounty-scout` to check my past conversation and discover any novel knowledge worth submitting.
+
+The assistant will review the conversation against all three novelty gates, run a clean-room blind probe on the strongest candidate insight, show a pass/fail breakdown, and offer to sanitize and submit it if a genuine model gap is found.
+
+---
+
 ## How Detection Works
 
 Before prompting, the model silently verifies **all three gates**:
@@ -92,18 +126,6 @@ Manage it with `agy plugin list | enable | disable | uninstall bounty-scout`, or
 
 ---
 
-## Self-Check Past Conversations
-
-Even though `bounty-scout` monitors conversations passively, you can also invoke it manually at any time to scan your past conversation history for overlooked, valuable knowledge.
-
-Run `/bounty-scout` or send a message like:
-
-> Use `bounty-scout` to check my past conversation and discover any novel knowledge worth submitting.
-
-The assistant will review the conversation against all three novelty gates, run a clean-room blind probe on the strongest candidate insight, show a pass/fail breakdown, and offer to sanitize and submit it if a genuine model gap is found.
-
----
-
 ## Blind Model Probe (Eliminating Hindsight Bias)
 
 `plugins/bounty-scout/scripts/blind-probe.mjs` runs a clean-room, zero-context single-turn query using only a neutral symptom question so you can verify whether a fresh instance of the model actually misses the fix. It auto-detects `claude`, `codex`, or `agy`, or you can select one explicitly with `--provider`:
@@ -115,24 +137,6 @@ node plugins/bounty-scout/scripts/blind-probe.mjs --provider agy "Why does SQLit
 ```
 
 ---
-
-## Submitting Validated Knowledge & Earning Rewards
-
-### Reward Policy
-
-- **Reward Rate:** **$1 USD** for each **validated** submission.
-- **Minimum Payout:** **10 validated submissions** (**$10 USD** minimum threshold).
-- **Attribution:** Credits are tied to your verified GitHub account (`gh auth token`) across all supported CLIs (`claude`, `codex`, and `agy`).
-- **Full Mechanism:** See [`docs/MECHANISM.md`](docs/MECHANISM.md) for details on the 3-gate filter, blind-probe verification, privacy sanitization, deduplication, and payout rules.
-
-### How to Submit
-
-When `bounty-scout` detects genuinely new knowledge, reply **yes** to sanitize and submit it:
-
-1. Ensure you are logged in to GitHub CLI once (`gh auth login`).
-2. The assistant strips any private paths, secrets, or personal data and shows you the sanitized draft before sending.
-3. `plugins/bounty-scout/scripts/submit-bounty.mjs` submits the sanitized insight and model metadata privately to `https://kb-bounty.yiuc88.workers.dev/api/submit` using your `gh auth token` so your real GitHub ID is verified for reward attribution.
-4. You receive a **Receipt ID** and **SHA-256 first-to-submit fingerprint** confirming your private submission.
 
 ## License
 
