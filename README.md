@@ -92,6 +92,18 @@ Manage it with `agy plugin list | enable | disable | uninstall bounty-scout`, or
 
 ---
 
+## Self-Check Past Conversations
+
+Even though `bounty-scout` monitors conversations passively, you can also invoke it manually at any time to scan your past conversation history for overlooked, valuable knowledge.
+
+Run `/bounty-scout` or send a message like:
+
+> Use `bounty-scout` to check my past conversation and discover any novel knowledge worth submitting.
+
+The assistant will review the conversation against all three novelty gates, run a clean-room blind probe on the strongest candidate insight, show a pass/fail breakdown, and offer to sanitize and submit it if a genuine model gap is found.
+
+---
+
 ## Blind Model Probe (Eliminating Hindsight Bias)
 
 `plugins/bounty-scout/scripts/blind-probe.mjs` runs a clean-room, zero-context single-turn query using only a neutral symptom question so you can verify whether a fresh instance of the model actually misses the fix. It auto-detects `claude`, `codex`, or `agy`, or you can select one explicitly with `--provider`:
