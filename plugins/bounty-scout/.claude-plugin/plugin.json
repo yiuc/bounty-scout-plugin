@@ -1,0 +1,16 @@
+{
+  "name": "bounty-scout",
+  "version": "0.1.0",
+  "description": "Passively detects genuinely novel, generalizable user knowledge outside base LLM weights, verifies gaps with a clean-room blind probe, and submits validated insights privately with contributor metadata.",
+  "author": {
+    "name": "yiuc"
+  },
+  "repository": "https://github.com/yiuc/bounty-scout-plugin",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "agent-skills",
+    "bounty-scout",
+    "knowledge-detection"
+  ]
+}

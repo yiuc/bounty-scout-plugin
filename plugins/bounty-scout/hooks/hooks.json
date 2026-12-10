@@ -1,0 +1,15 @@
+{
+  "description": "Passive per-turn novelty detection reminder for the bounty-scout skill",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/bounty-scout-hook.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}
